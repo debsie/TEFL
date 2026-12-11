@@ -176,7 +176,7 @@ export function App() {
                   No starter modules seeded for Level {selectedLevel} yet
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Starter modules are currently available for Levels 0, 1, 2, 3, 4, 5, and 7.
+                  Starter modules are currently available for Levels 0 through 9.
                 </p>
                 <button
                   type="button"
@@ -243,20 +243,34 @@ export function App() {
                             <span>Skill Focus</span>
                             <span>{mod.items.length} activities</span>
                           </div>
-                          <div className="grid grid-cols-4 gap-1 text-center text-[11px] font-medium text-slate-600">
-                            <div className="rounded-lg bg-white py-1 shadow-2xs">
-                              L {mod.skillSplit.listening}%
+                          {mod.skillSplit.listeningAndSpeaking ? (
+                            <div className="grid grid-cols-3 gap-1 text-center text-[11px] font-medium text-slate-600">
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                L&amp;S {mod.skillSplit.listeningAndSpeaking}
+                              </div>
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                R {mod.skillSplit.reading}%
+                              </div>
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                W {mod.skillSplit.writing}%
+                              </div>
                             </div>
-                            <div className="rounded-lg bg-white py-1 shadow-2xs">
-                              S {mod.skillSplit.speaking}%
+                          ) : (
+                            <div className="grid grid-cols-4 gap-1 text-center text-[11px] font-medium text-slate-600">
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                L {mod.skillSplit.listening}%
+                              </div>
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                S {mod.skillSplit.speaking}%
+                              </div>
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                R {mod.skillSplit.reading}%
+                              </div>
+                              <div className="rounded-lg bg-white py-1 shadow-2xs">
+                                W {mod.skillSplit.writing}%
+                              </div>
                             </div>
-                            <div className="rounded-lg bg-white py-1 shadow-2xs">
-                              R {mod.skillSplit.reading}%
-                            </div>
-                            <div className="rounded-lg bg-white py-1 shadow-2xs">
-                              W {mod.skillSplit.writing}%
-                            </div>
-                          </div>
+                          )}
                         </div>
                       </div>
 
